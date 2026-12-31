@@ -19,7 +19,6 @@ declare namespace xget {
   }
 
   interface XGETStream extends stream.Readable {
-    constructor(url: string, options?: XGETOptions);
     on(event: string, listener: (...args: any[]) => void): this;
     on(event: 'end', listener: () => void): this;
     on(event: 'set', listener: (store: MiddlewareStore) => void): this;
@@ -42,7 +41,7 @@ declare namespace xget {
   }
 
   interface XGETInstance {
-    (url: string, options?: XGETOptions): XGETStream;
+    (url: string, options?: Partial<XGETOptions>): XGETStream;
   }
 
   interface XGETOptions extends AxiosRequestConfig {
@@ -106,5 +105,10 @@ declare namespace xget {
   }
 }
 
-declare let xget: xget.XGETInstance;
-export = xget;
+export type XGETStream = xget.XGETStream;
+export declare const XGETStream: {
+  new(url: string, options?: Partial<xget.XGETOptions>): XGETStream;
+};
+
+declare const xget: xget.XGETInstance;
+export default xget;

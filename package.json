@@ -2,7 +2,10 @@
   "name": "libxget",
   "version": "0.12.0",
   "description": "Non-interractive, chunk-based, web content retriever",
-  "exports": "./lib/index.js",
+  "exports": {
+    "types": "./typings/index.d.ts",
+    "default": "./lib/index.js"
+  },
   "type": "module",
   "types": "typings/index.d.ts",
   "bin": {
@@ -48,6 +51,7 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
+    "@types/node": "*",
     "axios": "^0.26.0",
     "commander": "^6.2.1",
     "content-disposition": "^0.5.3",
